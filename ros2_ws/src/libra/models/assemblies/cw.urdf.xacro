@@ -116,7 +116,7 @@
             </joint>
 
             <!-- Support Rod -->
-            <xacro:property name="rod_start" value="${[-0.0541, copysign(0.0691, yaw), 0.0802]}"/>
+            <xacro:property name="rod_start" value="${[-0.0541, copysign(0.0691, yaw), 0.0752]}"/>
             <xacro:property name="rod_end" value="${[d_cw_axes_offset + d_cw_holder_offset * cos(yaw) - d_cw_holder_lateral * sin(yaw),
                 d_cw_holder_offset * sin(yaw) + d_cw_holder_lateral * cos(yaw), d_cw_arms_height + d_cw_holder_height]}"/>
             <xacro:property name="rod_x" value="${rod_end[0] - rod_start[0]}"/>
