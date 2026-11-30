@@ -139,19 +139,25 @@ def generate_launch_description():
     
     base_rtab_params = {
         # General
-        'sync_queue_size': 30,  # default: 10
-        'topic_queue_size': 30,  # default: 10
+        'sync_queue_size': 30,  # (default: 10)
+        'topic_queue_size': 30,  # (default: 10)
         'qos': 2,  # 0 = SYSTEM_DEFAULT, 1 = RELIABLE, 2 = BEST_EFFORT
         'wait_imu_to_init': True,
         # Mapping
         'RGBD/OptimizeFromGraphEnd': 'false',  # correct all previous poses based on latest pose (/odom and /map will always match)
+        'Optimizer/Strategy': '2',  # GTSAM (default: 2 (GTSAM))
+        'Optimizer/Robust': 'true',  # use Vertigo to reduce influence of "weak" (outlier) loop closures
         'RGBD/OptimizeMaxError': '3.0',  # reject loop closures whose error is > 3 std devs (default; 0 = no check)
+        'RGBD/AngularUpdate': '0.1',  # rad (default: 0.1)
+        'RGBD/LinearUpdate': '0.1',  # m (default: 0.1)
+        'Rtabmap/LoopThr': '0.11',  # (default: 0.11)
         # Odometry and Registration
-        'Kp/NndrRatio': '0.80',  # default: 0.80
+        'Kp/NndrRatio': '0.80',  # (default: 0.80)
         'Kp/NNStrategy': '1',  # FLANN KdTree, build for float descriptors like SIFT
         'Odom/FillInfoData': 'true',
         'Reg/Force3DoF': 'false',  # true = x, y, yaw only (ground robot); sensor suite should also be able to move in z, roll, pitch
         'Vis/FeatureType': '1',  # SIFT, better than GFTT+ORB in large-scale env
+        'Vis/MinInliers': '20',  # (default: 20)
         'Vis/MaxDepth': '0',  # no limit; a ~7.5 m ceiling fills most of the view, and odometry is lost without it
     }
 
@@ -162,9 +168,6 @@ def generate_launch_description():
         'subscribe_rgb': True,
         'subscribe_depth': True,
         'subscribe_rgbd': False,  # let RTAB-Map take care of combining them
-        # Mapping
-        'RGBD/AngularUpdate': '0.02',  # m
-        'RGBD/LinearUpdate': '0.02',  # rad
     }
     rgbd_remaps = [
         # Inputs: realsense2_camera
@@ -178,9 +181,6 @@ def generate_launch_description():
     stereo_params = base_rtab_params | {
         # Input Topics
         'subscribe_stereo': True,
-        # Mapping
-        'RGBD/AngularUpdate': '0.05',  # m, higher than rgbd_params 
-        'RGBD/LinearUpdate': '0.05',  # rad, 
     }
     stereo_remaps = [
         # Inputs: realsense2_camera
@@ -263,7 +263,6 @@ def generate_launch_description():
         rtab_params = {}
         remaps = []
         odom_extra = {}
-        slam_extra = {}
 
         # Build individual node parameters based on launch arguments
         if slam_mode == 'rgbd':
@@ -293,12 +292,6 @@ def generate_launch_description():
         
         # Finish modifying common parameters based on variables set above
         rtab_params |= {'frame_id': frame_id}
-
-        # TODO: the following is for testing purposes only
-        slam_extra |= {
-            'RGBD/AngularUpdate': '0.1',  # temporarily raise from 0.01  
-            'RGBD/LinearUpdate': '0.1',   # temporarily raise from 0.01
-        }
 
         #----------------------------------------------------------------------
         # !Nodes
@@ -391,17 +384,17 @@ def generate_launch_description():
                 #    output='screen',
                 #))
             
-            elif odom_source == 'vio' and rtabmap_en:
-                # Compute visual-inertial odometry
-                nodes.append(Node(
-                    package='rtabmap_odom',
-                    executable=odom_exec,
-                    output='screen',
-                    parameters=[ rtab_params | odom_extra | {
-                        'Rtabmap/WorkingDirectory': working_dir
-                    }],
-                    remappings=remaps
-                ))
+        if odom_source == 'vio' and rtabmap_en:
+            # Compute visual-inertial odometry
+            nodes.append(Node(
+                package='rtabmap_odom',
+                executable=odom_exec,
+                output='screen',
+                parameters=[ rtab_params | odom_extra | {
+                    'Rtabmap/WorkingDirectory': working_dir
+                }],
+                remappings=remaps
+            ))
 
         # --- Sensor Nodes ---
 
@@ -468,7 +461,7 @@ def generate_launch_description():
                 executable='rtabmap',
                 output='screen',
                 sigterm_timeout=DB_SAVE_TIMEOUT_S,
-                parameters=[ rtab_params | slam_extra | {
+                parameters=[ rtab_params | {
                     'database_path': database_path,
                     'Rtabmap/WorkingDirectory': working_dir
                 }],
