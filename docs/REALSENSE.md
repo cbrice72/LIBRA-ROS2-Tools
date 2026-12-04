@@ -217,13 +217,6 @@ See [https://stackoverflow.com/questions/48431372/removing-broken-packages-in-ub
 
 ### *`rosdep` hangs/does nothing*
 
-Make sure your proxy is configured system-wide by adding it to the end of your `/etc/environment`.
-
-```txt
-http_proxy=http://proxy_server:port/
-https_proxy=https://proxy_server:port/
-```
-
 See [https://robotics.stackexchange.com/questions/47926/rosdep-initialization-error](https://robotics.stackexchange.com/questions/47926/rosdep-initialization-error).
 
 ### *RViz complains that the global frame doesn't exist*
