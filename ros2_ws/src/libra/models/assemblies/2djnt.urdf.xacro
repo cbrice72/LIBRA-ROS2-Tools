@@ -69,7 +69,7 @@
             <parent link="2d_stator_link"/>
             <child link="2d_rotor_pitch_link"/>
             <origin xyz="${-d_2djnt_s_L/2 - 0.059 + d_2djnt_r_L/2} 0 ${d_2djnt_s_H/2 - 0.075 - d_2djnt_r_H/2}" rpy="0 0 0"/>
-            <axis xyz="0 1 0"/>
+            <axis xyz="0 -1 0"/>
             <limit lower="${-10 * PI / 180.0}" upper="${90 * PI / 180.0}" effort="100" velocity="1.0"/>
         </joint>
 
@@ -89,7 +89,7 @@
             <parent link="2d_rotor_pitch_link"/>
             <child link="2d_rotor_roll_link"/>
             <origin xyz="0 0 0" rpy="0 0 0"/>
-            <axis xyz="1 0 0"/>
+            <axis xyz="-1 0 0"/>
             <limit lower="${-10 * PI / 180.0}" upper="${10 * PI / 180.0}" effort="100" velocity="1.0"/>
         </joint>
 
