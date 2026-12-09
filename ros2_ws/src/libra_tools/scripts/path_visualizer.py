@@ -99,7 +99,7 @@ class PathVisualizer:
         ax2d.grid(True, linestyle="--", alpha=0.6)
         
         ax2d.set_xlim(xlim[0] - dx, xlim[1] + dx)
-        ax2d.set_ylim(ylim[0] - dy, ylim[1] + dy)
+        ax2d.set_ylim(min(0.0, ylim[0] - dy), ylim[1] + dy)  # include base for a robot overlay
 
         ax2d.set_aspect('equal', adjustable='box')  # ensure accurate spatial representation
 
