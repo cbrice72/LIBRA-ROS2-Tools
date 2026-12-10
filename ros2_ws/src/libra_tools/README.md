@@ -11,6 +11,8 @@ colcon build --packages-select libra_tools
     - [*`libra_tools/path_publisher.py`*](#libra_toolspath_publisherpy)
     - [*`libra_tools/path_to_csv.py`*](#libra_toolspath_to_csvpy)
     - [*`scripts/camera_path_analyzer.py`*](#scriptscamera_path_analyzerpy)
+    - [*`scripts/path_visualizer.py`*](#scriptspath_visualizerpy)
+    - [*`scripts/generate_libra1_top_view.py`*](#scriptsgenerate_libra1_top_viewpy)
 - [Easy Experiment Recording](#easy-experiment-recording)
     - [*`scripts/record_run.bash`*](#scriptsrecord_runbash)
 
@@ -49,6 +51,32 @@ Usage:
 
 ```bash
 python3 camera_path_analyzer.py
+```
+
+### *`scripts/path_visualizer.py`*
+
+Helper script that plots a tip path `.csv` file in 2D (top view) and 3D. Passing the `--pose` flag renders LIBRA-I under the 2D path (uses the URDF, so ROS2 must be sourced).
+
+Usage:
+
+```bash
+python3 path_visualizer.py tip_path.csv
+python3 path_visualizer.py tip_path.csv --pose 0 0 -30 80 0 0
+```
+
+### *`scripts/generate_libra1_top_view.py`*
+
+Helper script that draws the whole LIBRA-I URDF in 2D (top view) as a transparent image (ROS2 must be sourced). Can render a single pose as a PNG or an entire run as a GIF. Passing the `--crop-at-base` flag cuts the image at the base (Y = 0), matching `path_visualizer.py`'s 2D plot. It prints the image edges (m) for placing the image.
+
+Usage:
+
+```bash
+# One pose (deg): ROLL PITCH J1 J2 J3 MANIP
+python3 generate_libra1_top_view.py --pose 0 0 -30 80 0 0
+# One pose from a LIBRA-I trajectory CSV
+python3 generate_libra1_top_view.py --csv sdc_24_poses.csv --row 2 --crop-at-base
+# GIF of a rosbag
+python3 generate_libra1_top_view.py --bag <rosbag_dir> --angles <actual|target> --speed 10
 ```
 
 ## Easy Experiment Recording
