@@ -136,7 +136,7 @@ For more information, see the official documentation: [Intel&reg; RealSense&trad
     sudo python3 rs-imu-calibration.py
     ```
 
-    - For picture guidance on how to orient the camera, see the the [official documentation](https://dev.realsenseai.com/docs/imu-calibration-tool-for-intel-realsense-depth-camera): Section 4.3.2 "Capturing IMU data from 6 positions".
+    - For picture guidance on how to orient the camera, see the [official documentation](https://dev.realsenseai.com/docs/imu-calibration-tool-for-intel-realsense-depth-camera): Section 4.3.2 "Capturing IMU data from 6 positions".
 
     > ***NOTE:*** once data collection is finished, **you will be prompted to save calibration files** for the accelerometer and gyroscope. **It is highly recommended you do so!** (e.g., with the footer "calibration")
 
